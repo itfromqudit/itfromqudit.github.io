@@ -1,0 +1,217 @@
+/* ==========================================================================
+   site.css — itfromqudit.github.io
+   Palette from the lab mark: ink #121826, paper #f6f6f2, qudit blue
+   (#3550e8 on light, #8ea2ff on dark). IBM Plex Sans for the interface,
+   Source Serif 4 for reading. Dark is the default; [data-theme="light"]
+   on <html> switches.
+   ========================================================================== */
+
+:root {
+  --bg: #0c111c;
+  --panel: rgba(18, 24, 38, .74);
+  --panel-strong: rgba(18, 24, 38, .94);
+  --ink: #eef0f5;
+  --mut: #9aa3b5;
+  --line: #232b3d;
+  --chip: #161d2c;
+  --accent: #8ea2ff;
+  --shadow: 0 18px 50px rgba(0, 0, 0, .38);
+  /* canvas colours as r,g,b (read by field.js and glyphs.js) */
+  --dot: 150, 160, 184;
+  --dot-hot: 142, 162, 255;
+
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f6f6f2;
+  --panel: rgba(255, 255, 255, .82);
+  --panel-strong: rgba(255, 255, 255, .96);
+  --ink: #121826;
+  --mut: #535b6b;
+  --line: #dcdcd3;
+  --chip: #ecece6;
+  --accent: #3550e8;
+  --shadow: 0 16px 40px rgba(18, 24, 38, .10);
+  --dot: 86, 94, 112;
+  --dot-hot: 53, 80, 232;
+  color-scheme: light;
+}
+
+/* --- base ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+p { margin: 0 0 1em; }
+
+.skip {
+  position: absolute; left: -9999px; top: 8px; z-index: 100;
+  background: var(--accent); color: var(--bg); padding: 8px 14px; border-radius: 8px;
+  font: 600 14px var(--sans); text-decoration: none;
+}
+.skip:focus { left: 12px; }
+
+/* --- background lattice ---------------------------------------------------- */
+#field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); width: 100%; }
+
+/* --- top bar --------------------------------------------------------------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 14px clamp(14px, 2.6vw, 28px);
+  background: linear-gradient(var(--bg), transparent);
+  transition: background .3s, box-shadow .3s;
+}
+.topbar.scrolled {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 16px;
+  font: 600 18px var(--sans); color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.brand .sub { color: var(--mut); font-weight: 400; }
+.brand .name { opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); }
+.topbar.scrolled .brand .name { opacity: 1; transform: none; }
+
+/* the lab mark |it⟩ — inline SVG, coloured from the theme */
+.mark { width: clamp(48px, 5vw, 68px); height: auto; display: block; overflow: visible; }
+.mark .m-ink { stroke: var(--ink); }
+.mark .m-acc { stroke: var(--accent); }
+.mark .m-dot { fill: var(--accent); transition: transform .4s var(--ease); transform-origin: 157px 104px; }
+.brand:hover .mark .m-dot { transform: scale(1.35); }
+
+/* theme switch */
+.theme-toggle {
+  flex: 0 0 auto; width: 38px; height: 38px; padding: 0; display: grid; place-items: center;
+  color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+  transition: border-color .2s, color .2s, transform .2s var(--ease);
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle svg { width: 19px; height: 19px; overflow: visible; }
+.theme-toggle .tt-sun, .theme-toggle .tt-moon { transform-origin: 12px 12px; transition: transform .5s var(--ease), opacity .3s; }
+.theme-toggle .tt-sun { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-toggle .tt-sun circle { fill: currentColor; stroke: none; }
+.theme-toggle .tt-moon { fill: currentColor; opacity: 0; transform: rotate(-70deg) scale(.5); }
+:root[data-theme="light"] .theme-toggle .tt-sun { opacity: 0; transform: rotate(90deg) scale(.5); }
+:root[data-theme="light"] .theme-toggle .tt-moon { opacity: 1; transform: none; }
+
+/* circular reveal when switching theme (view transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt::view-transition-new(root) { animation: vt-reveal .6s cubic-bezier(.4, 0, .2, 1); }
+@keyframes vt-reveal {
+  from { clip-path: circle(0 at var(--vt-x) var(--vt-y)); }
+  to   { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); }
+}
+
+/* --- hero ------------------------------------------------------------------ */
+.hero { position: relative; padding-top: clamp(104px, 12vh, 128px); padding-bottom: clamp(24px, 4vh, 48px); }
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 56px); align-items: center;
+}
+.kick {
+  font: 600 13px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  margin: 0 0 16px;
+}
+.hero h1 {
+  font: 600 clamp(54px, 8.4vw, 116px)/.94 var(--sans);
+  letter-spacing: -.035em; margin: 0 0 14px;
+  text-shadow: 0 2px 34px var(--bg);
+}
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .07em; margin-bottom: -.07em; }
+.hero h1 .ln > span { display: inline-block; }
+
+/* "— LAB —", as in the logo lockup */
+.lab {
+  display: flex; align-items: center; gap: 16px; width: calc(clamp(54px, 8.4vw, 116px) * 2.6); max-width: 100%;
+  font: 500 clamp(17px, 1.7vw, 22px)/1 var(--sans); letter-spacing: .42em; text-transform: uppercase;
+  color: var(--mut); margin: 0 0 30px;
+}
+.lab span { padding-left: .42em; }
+.lab::before, .lab::after { content: ""; flex: 1 1 0; height: 1px; background: currentColor; opacity: .7; }
+
+.lede {
+  font: 400 clamp(18px, 1.55vw, 21px)/1.55 var(--serif); max-width: 46ch; margin: 0;
+  color: var(--ink); text-shadow: 0 1px 18px var(--bg);
+}
+
+/* drawings on the lattice canvas (js/glyphs.js), clustered beside the title */
+.constellation { position: relative; width: 100%; max-width: 520px; aspect-ratio: 540 / 600; justify-self: end; }
+.glyph { position: absolute; display: block; pointer-events: none; visibility: hidden; }
+.c-bloch     { left: 0;   top: 0;    width: 29%; }
+.c-formulas  { left: 40%; top: 4%;   width: 50%; }
+.c-clock     { left: 29%; top: 25%;  width: 42%; }
+.c-plaquette { left: 0;   top: 38%;  width: 27%; }
+.c-bkt       { left: 74%; top: 33%;  width: 26%; }
+.c-string    { left: 0;   top: 78%;  width: 42%; }
+.c-tensor    { left: 56%; top: 72%;  width: 30%; }
+
+/* --- research themes ------------------------------------------------------- */
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.themes {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 34px;
+  padding: 22px 26px; margin-top: clamp(20px, 3.5vh, 40px);
+}
+.themes p { margin: 0; font: 16px/1.55 var(--serif); }
+.themes .label {
+  font: 600 12.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px;
+}
+.themes .label i { text-transform: none; font-family: var(--serif); font-size: 14px; }
+.themes .label .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* --- footer ---------------------------------------------------------------- */
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
+  padding-block: 26px 30px; font: 14px/1.5 var(--sans); color: var(--mut);
+}
+.foot p { margin: 0; }
+
+/* --- entrance: title lines rise, then the rest ----------------------------- */
+.js .hero h1 .ln > span, .js .kick, .js .lab, .js .lede, .js .themes { opacity: 0; }
+.ready .hero h1 .ln > span { animation: rise-line .9s var(--ease) both; }
+.ready .hero h1 .ln:nth-child(2) > span { animation-delay: .1s; }
+.ready .kick { animation: fade-up .7s var(--ease) both; }
+.ready .lab { animation: fade-up .7s var(--ease) .28s both; }
+.ready .lede { animation: fade-up .7s var(--ease) .38s both; }
+.ready .themes { animation: fade-up .8s var(--ease) .55s both; }
+.no-anim .hero h1 .ln > span, .no-anim .kick, .no-anim .lab, .no-anim .lede, .no-anim .themes { animation: none; opacity: 1; }
+@keyframes rise-line { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* --- smaller screens ------------------------------------------------------- */
+@media (max-width: 900px) {
+  .themes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .constellation { justify-self: center; max-width: 460px; }
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .panel { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--panel-strong); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero h1 .ln > span, .js .kick, .js .lab, .js .lede, .js .themes { opacity: 1; animation: none !important; }
+  .brand .name { transition: none; }
+}

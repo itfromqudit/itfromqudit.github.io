@@ -1,0 +1,71 @@
+% It From Qudit Lab -- ket monogram logo |it>
+% Page 1: light style   Page 2: dark style
+% Compiles with pdflatex, xelatex or lualatex.
+% (xelatex/lualatex use Inter if installed; pdflatex falls back to Helvetica.)
+\documentclass[tikz,border=24pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[scaled]{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Inter}
+    {\setsansfont{Inter}[BoldFont={* SemiBold}]}
+    {\setsansfont{TeX Gyre Heros}}
+\fi
+\newcommand{\wordfont}{\sffamily\bfseries}
+\newcommand{\labfont}{\sffamily}
+
+% ---------- palette ----------
+\definecolor{ink}{HTML}{121826}
+\definecolor{paper}{HTML}{F6F6F2}
+\definecolor{qubit}{HTML}{3550E8}      % accent on light
+\definecolor{qubitlight}{HTML}{8EA2FF} % accent on dark
+
+% ---------- geometry ----------
+% w  = stroke weight (all strokes share it)
+% xh = x-height of "i"; asc = ascender of "t"; kbot/ktop = ket bar/bracket span
+\def\w{0.34}
+\def\xh{1.90}
+\def\asc{2.70}
+\def\kbot{-0.55}
+\def\ktop{3.45}
+
+% ---------- the logo; colours fg, acc, muted set before each use ----------
+\newcommand{\ifqlogo}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+  % ket bar |
+  \draw[fg, line width=\w cm] (0,\kbot) -- (0,\ktop);
+  % i : stem + dot (the dot is the qubit)
+  \draw[fg, line width=\w cm] (1.40,0) -- (1.40,\xh);
+  \fill[acc] (1.40,2.58) circle (0.25);
+  % t : stem with rounded foot + crossbar
+  \draw[fg, line width=\w cm]
+       (2.40,\asc) -- (2.40,0.55) arc[start angle=180, end angle=270, radius=0.55] -- (3.20,0);
+  \draw[fg, line width=\w cm] (1.95,\xh) -- (3.02,\xh);
+  % ket bracket >
+  \draw[acc, line width=\w cm] (3.75,\ktop) -- (4.70,{(\ktop+\kbot)/2}) -- (3.75,\kbot);
+  % wordmark
+  \node[fg, anchor=base, font=\wordfont\fontsize{30}{30}\selectfont]
+       at (2.35,-2.15) {It From Qudit};
+  % LAB, with hairlines either side
+  \node[muted, anchor=base, font=\labfont\fontsize{17}{17}\selectfont] (lab)
+       at (2.35,-3.10) {L\kern.32em A\kern.32em B};
+  \draw[muted, line width=0.6pt] ([xshift=-0.35cm]lab.west |- 0,-2.92) -- ++(-1.55,0);
+  \draw[muted, line width=0.6pt] ([xshift= 0.35cm]lab.east |- 0,-2.92) -- ++( 1.55,0);
+\end{tikzpicture}}
+
+\begin{document}
+
+% ===== Page 1: light =====
+\pagecolor{paper}
+\colorlet{fg}{ink}\colorlet{acc}{qubit}\colorlet{muted}{ink!75!paper}
+\ifqlogo
+
+% ===== Page 2: dark =====
+\pagecolor{ink}
+\colorlet{fg}{paper}\colorlet{acc}{qubitlight}\colorlet{muted}{paper!70!ink}
+\ifqlogo
+
+\end{document}

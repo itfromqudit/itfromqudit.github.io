@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It from Qudit Lab — quantum information and the origin of forces</title>
+<meta name="description" content="It from Qudit Lab studies the origin of the fundamental forces from a quantum-information point of view, with qudits (d = 2 and d > 2) as the building blocks of lattice gauge theories and spin models.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c111c">
+<meta property="og:title" content="It from Qudit Lab">
+<meta property="og:description" content="The origin of the fundamental forces, from a quantum-information point of view.">
+<meta property="og:url" content="https://itfromqudit.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/plexsans-latin-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/sourceserif-latin-a15d607a.woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="It from Qudit Lab, home">
+    <svg class="mark" viewBox="0 0 504 434" aria-hidden="true">
+      <g fill="none" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+        <path class="m-ink" d="M17 17V417M157 172V362M257 92V307A55 55 0 0 0 312 362H337M212 172H319"/>
+        <path class="m-acc" d="M392 17L487 217L392 417"/>
+      </g>
+      <circle class="m-dot" cx="157" cy="104" r="25"/>
+    </svg>
+    <span class="name">It from Qudit <span class="sub">Lab</span></span>
+  </a>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="tt-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><path class="tt-moon" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>
+  </button>
+</header>
+
+<div class="page">
+<main id="main">
+  <section class="hero wrap" aria-label="About the lab">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="kick">Quantum information · Gauge theories · Qudits</p>
+        <h1><span class="ln"><span>It from</span></span><span class="ln"><span>Qudit</span></span></h1>
+        <p class="lab" aria-hidden="true"><span>Lab</span></p>
+        <p class="lede">Where do the forces of nature come from? Is quantum information the fabric of spacetime? Can everything (“it”) in the universe be understood in terms of qudits (<i>d</i>-dimensional quantum systems)? The goal of our lab is to probe and understand physics (gauge theories, quantum magnets, and quantum gravity) entirely in terms of quantum information.</p>
+      </div>
+
+      <div class="constellation" aria-hidden="true">
+        <i class="glyph c-clock" data-glyph="clock"></i>
+        <i class="glyph c-bloch" data-glyph="bloch"></i>
+        <i class="glyph c-formulas" data-glyph="formulas"></i>
+        <i class="glyph c-plaquette" data-glyph="plaquette"></i>
+        <i class="glyph c-string" data-glyph="string"></i>
+        <i class="glyph c-tensor" data-glyph="tensor"></i>
+        <i class="glyph c-bkt" data-glyph="bkt"></i>
+      </div>
+    </div>
+
+    <div class="themes panel">
+      <div>
+        <p class="label"><span class="n">01</span><span>Qudits, <i>d</i> ≥ 2</span></p>
+        <p>Local Hilbert spaces of any dimension as the building blocks of discrete (ℤ<sub><i>N</i></sub>) and continuous (U(1), SU(<i>N</i>)) lattice gauge theories.</p>
+      </div>
+      <div>
+        <p class="label"><span class="n">02</span><span>Forces from information</span></p>
+        <p>Entanglement, magic and complexity as probes of confinement, string breaking and the phases of quantum matter.</p>
+      </div>
+      <div>
+        <p class="label"><span class="n">03</span><span>Across physics</span></p>
+        <p>From spin models to quantum field theories, on quantum hardware and with classical methods such as tensor networks and neural quantum states.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>More information to follow in Summer 2027.</p>
+</footer>
+</div>
+
+<script src="js/field.js"></script>
+<script src="js/glyphs.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
