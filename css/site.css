@@ -1,7 +1,7 @@
 /* ==========================================================================
    site.css — itfromqudit.github.io
    Palette from the lab mark: ink #121826, paper #f6f6f2, qudit blue
-   (#3550e8 on light, #8ea2ff on dark). IBM Plex Sans for the interface,
+   (#3550e8 on light, electric cyan #2fc4ff on dark). IBM Plex Sans for the interface,
    Source Serif 4 for reading. Dark is the default; [data-theme="light"]
    on <html> switches.
    ========================================================================== */
@@ -14,11 +14,11 @@
   --mut: #9aa3b5;
   --line: #232b3d;
   --chip: #161d2c;
-  --accent: #8ea2ff;
+  --accent: #2fc4ff;
   --shadow: 0 18px 50px rgba(0, 0, 0, .38);
   /* canvas colours as r,g,b (read by field.js and glyphs.js) */
   --dot: 150, 160, 184;
-  --dot-hot: 142, 162, 255;
+  --dot-hot: 47, 196, 255;
 
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
